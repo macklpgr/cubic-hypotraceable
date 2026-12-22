@@ -1,0 +1,1061 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=29mm,top=26mm,bottom=27mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,fancyhdr,xcolor,tikz}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{charcoal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Cubic hypotraceable graphs of prescribed girth},
+ pdfauthor={Mack Grenfell},pdfsubject={Five-block joins, exact girth and counts of isomorphism classes. AI-assisted preprint.},
+ linkcolor=charcoal,citecolor=charcoal,urlcolor=charcoal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Cubic hypotraceable graphs of prescribed girth}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.8ex plus -1ex minus -.2ex}
+  {1.35ex plus .2ex}{\color{charcoal}\Large\bfseries}}
+\makeatother
+\newtheoremstyle{paper}{7pt}{7pt}{\itshape}{}{\color{charcoal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lead}[1]{\par\medskip\noindent{\color{charcoal}\bfseries #1.}\enspace}
+\newcommand{\fig}[2]{\par\smallskip\refstepcounter{figure}\label{#1}\noindent
+  \begingroup\small\textbf{Figure \thefigure.} #2\par\endgroup}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\ts}{\textsc}
+\newcommand{\cnt}{\emph{Counting}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.4em}
+\widowpenalty=9000\clubpenalty=9000\raggedbottom
+\linespread{1.098}
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Cubic hypotraceable graphs\\of prescribed girth\par}
+\vspace{8pt}
+{\large Mack Grenfell\hfill{\normalsize 22 December 2026}\par}
+\endgroup\vspace{12pt}
+
+\noindent\begingroup\small\textbf{Abstract.}
+We construct cubic graphs that have no spanning path but acquire one on deleting
+any vertex. We prescribe their order and girth simultaneously. At every even girth
+in our range the graphs can be bipartite. We prove that a graph obtained by
+Thomassen's circular join of five cubic hypohamiltonian graphs determines the
+five parts uniquely. To count examples at larger girths we rearrange the interiors
+of four or nine graphs from an earlier construction. This gives two uniform
+bounds on the number of isomorphism classes.\par\endgroup
+
+\section{Results}
+All graphs are finite and simple. A graph is \emph{hypotraceable} if it has no
+spanning path and every one-vertex deletion has one. Substituting cycle for path
+defines \emph{hypohamiltonian}. Write $T(N,g)$ for the number of isomorphism
+classes of cubic hypotraceable graphs of order $N$, girth exactly $g$, vertex
+connectivity three and cyclic edge-connectivity four. The last parameter is the
+minimum size of an edge cut with a cycle on each shore. Write $T_b$ for the
+bipartite subclass. Throughout, $N$ is even, $g\ge4$ is integral, and $g$ is even
+when counting $T_b$. Put $L=\log_2 N$, $H=2\lceil g/2\rceil$. Other logarithms are natural.
+
+\begin{theorem}\label{exist}
+For $N\ge 2^{64}$ and $4\le g\le L-\log_2 L-24$, we have $T(N,g)>0$,
+and $T_b(N,g)>0$ for even $g$.
+\end{theorem}
+\noindent \sect{orders} gives larger explicit ranges using \cnt~\cite{count}.
+At girths $8,9,10,11,12$ the sufficient starting orders for $T$ are
+$480,1080,1080,1994,1956$, respectively. See \sect{finite} for the full table.
+
+\begin{theorem}\label{counts}
+Let $U$ denote either count. For each row take $C$ strictly greater than
+the entry in its column. The estimate holds uniformly for $N\ge C2^H$
+as $N\to\infty$.
+\end{theorem}
+\begin{center}
+\renewcommand{\arraystretch}{1.17}\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Estimate & $T$ & $T_b$\\
+\midrule
+$\log U=\tfrac N2\log N+O_C(N)$ & $128/9$ & $32$\\[3pt]
+$\log U\ge\tfrac N2\log N-\tfrac N4(\log\log N+\log\log\log N)-O_C(N)$ & $32/9$ & $8$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent The second row permits two more units of $H$ at a given order and
+fixed relative slack. Its larger error comes from counting smaller matchings
+in the source graphs. The explicit existence bounds do not give a numerical
+threshold for either asymptotic estimate.
+
+ 
+\lead{Approach}
+The girth range of Theorem~\ref{exist} is the range obtained for cubic
+hypohamiltonian graphs in \cite[Theorem~1]{cubic}. Simply joining five
+such graphs costs an additive constant in the girth bound. We recover
+that loss by building smaller blocks whose paths end on prescribed sides.
+For the bipartite case we adapt a construction of Jooken \cite{jooken}.
+\vfill
+\noindent\begingroup\small\textbf{Contribution and verification.}
+Mack Grenfell directed the work. OpenAI Codex generated the mathematical
+arguments, text, figures and checks. The proofs are written, with finite
+computations and partial Lean verification. No human verification,
+peer review or priority is claimed.\par\endgroup
+
+\newpage
+\section{Five blocks in a circle}\label{join}
+We use Thomassen's construction \cite{thomassen}. The identification with
+his Lemma~3.1 and the wiring follow the application in \cite[Corollary~3.2]{aw}
+and the account in \cite[Theorem~2.27]{zam}. We give the proof, as the local
+conditions will also be used in reverse.
+
+\begin{theorem}[Thomassen]\label{five}
+In each of five disjoint hypohamiltonian graphs $H_i$ take adjacent cubic
+vertices $x_i,y_i$ with other neighbours $a_i,b_i$ and $c_i,d_i$, respectively.
+Delete the ten chosen vertices. Add $c_i a_{i+1},d_i b_{i+1}$ for $i$ modulo five.
+The result is simple, 3-connected and hypotraceable, with all remaining
+degrees preserved.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round]
+\foreach \i in {0,...,4}{
+  \begin{scope}[xshift=27mm*\i]
+  \draw[fill=black!4,rounded corners=3pt] (-.68,-.42) rectangle (.68,.42);
+  \node at (0,0) {$X_{\i}$};
+  \foreach \x in {-.68,.68} \foreach \y in {-.22,.22} \fill (\x,\y) circle(1.6pt);
+  \end{scope}}
+\foreach \i in {0,...,3} \foreach \y in {-.22,.22}
+  \draw[line width=.8pt] (2.7*\i+.68,\y)--++(1.34,0);
+\foreach \s in {-1,1}
+  \draw[line width=.8pt,rounded corners=5pt] (-.68,.22*\s)--(-1.1,.22*\s)--(-1.1,.79*\s)
+   --(11.9,.79*\s)--(11.9,.22*\s)--(11.48,.22*\s);
+\foreach \x/\t/\u in {.95/c_0/d_0,1.75/a_1/b_1}{
+\node[font=\small] at (\x,.47) {$\t$};
+\node[font=\small] at (\x,-.47) {$\u$};}
+\end{tikzpicture}
+\end{center}
+\fig{seams}{Each seam consists of two edges. The long edges return from $X_4$ to
+$X_0$. Interchanging names within any neighbour pair changes the matching freely.}
+
+\lead{Local conditions}
+Write $X=H-\{x,y\}$, with left ports $a,b$ and right ports $c,d$. A cubic
+vertex cannot be in a triangle in $H$. Delete a triangle neighbour. A spanning
+cycle now uses the edge to the remaining triangle neighbour, where the
+deleted vertex could be reinserted. In particular the four ports are distinct.
+A \emph{through cover} is a spanning path from left to right or two disjoint
+left-to-right paths together spanning the block. The block has the following properties.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item a spanning path between the two ports on either chosen side,
+\item no through cover,
+\item a through cover after any one vertex of $X$ is deleted, using surviving ports.
+\end{enumerate}
+Remove the surviving root from a spanning cycle in $H-x$ or $H-y$ for (1).
+A single through path closes via $xy$. Two through paths close by joining their
+left ends via $x$ and their right ends via $y$. This proves (2). Removing both
+roots from a spanning cycle in $H-v$ gives (3), with one path if $xy$ was
+used and two otherwise. All three arguments reverse. Thus any block satisfying
+(1)--(3) can be completed to a hypohamiltonian graph by restoring the roots.
+
+\lead{Obstruction}
+A spanning path would use at least four seams to connect the five blocks.
+Read their names along the path, with repetitions. A change of name requires
+a passage from side to side. In a block containing neither global end the
+restriction consists of paths between distinct ports, since each port has
+only one external edge. One such passage would give a through cover, as
+the only possible second path also runs across. Consequently only the two
+blocks containing ends, at most, can supply changes. Each connects just one
+unordered pair of names. The graph on the used names with changes as edges
+is connected with at most two distinct edges, so has at most three vertices.
+
+\newpage
+\lead{After a deletion}
+A block \emph{caps} an adjacent side by using both seam edges and the path
+in (1) between its facing ports. Two consecutive intact blocks can therefore
+be covered by a cycle, using the two facing paths. At a specified port on
+the free side of either block, remove one incident cycle edge. This leaves a
+spanning path starting at that port.
+
+Number the damaged block 0. If its cover is one path, attach opened pairs
+$(4,3)$ and $(1,2)$ at the left and right ends. If it consists of two paths,
+cap their left ends with block 4. The resulting path between the right ports
+of 0 caps the left side of 1. Make a second cycle on 2 and 3. Open the two
+cycles at the ends of one join between 1 and 2, then use this join. This
+also accounts for lost ports, since a port deletion permits only the first case.
+
+\lead{Connectivity}
+Each input is 3-connected. Removing one vertex leaves a spanning cycle,
+and removing one more leaves at least a spanning path. Thus intact blocks
+are connected. If all losses, at most two, occur in one block, each surviving
+component there contains a port by connectivity of the input after the losses.
+All attach to the intact chain. With one loss in each of two blocks, each
+residual component of either contains a port on \emph{each} side, by removing
+the lost vertex and either root in its input. Adjacent damaged blocks thus
+attach to the same intact chain. Nonadjacent ones link both intact chains.
+This proves Theorem~\ref{five}. \hfill$\square$
+
+\section{Recovery from the unlabelled graph}\label{inverse}
+\begin{theorem}\label{unique}
+With cubic inputs the output of Theorem~\ref{five} has cyclic edge-connectivity
+four. Its partition into five blocks is unique among such representations,
+even with unequal input orders. It determines the ordered input classes with
+oriented root edges up to simultaneous rotation and reflection, reversing
+the root directions on reflection.
+\end{theorem}
+
+\lead{Cuts in the inputs}
+A cubic hypohamiltonian graph has no edge cut of size at most three with
+at least two vertices on both sides. Indeed 3-connectivity gives edge-connectivity
+at least three. In such a three-cut the edges are independent, since moving
+a shared endpoint to the other shore would give a smaller cut. Delete an
+endpoint of one cut edge. A spanning cycle has to cross on the other two
+edges, giving a spanning path on the untouched shore between their ends.
+Delete the opposite endpoint instead to get the complementary path.
+Together these paths and the two edges form a forbidden spanning cycle.
+
+\lead{Splitting a block}
+Colour the shores of an output cut black and white. If a block splits,
+write $t$ for its internal cut size and $r$ for its number of black ports.
+Putting both roots first on one side and then on the other gives input
+cut sizes $t+r$ and $t+4-r$. Both are at least three and at least one is
+at least four, since there are four distinct ports. Thus $t\ge2$.
+If $t=2$, the left pair cannot have one colour and the right pair the
+other. Placing each root with its pair would give a nontrivial three-cut
+including the root edge.
+
+\newpage
+\lead{Small cuts}
+At size at most three, at most one block splits. A change between intact
+blocks costs two more edges, and in the absence of splits a nonconstant
+colouring requires two changes. Thus all intact blocks have the same colour.
+Putting both roots in that colour in the split input gives exactly the
+output cut size, so only a singleton is separated. Conversely the boundary
+of any whole block has size four and both shores contain cycles. A nonempty
+induced forest on $s$ vertices in a cubic graph has boundary at least $s+2$,
+and both shores have more than two vertices. This proves the connectivity
+claim. Vertex connectivity is exactly three by cubicity.
+
+\lead{Four-cut classification}
+Suppose each shore has at least three vertices. If two blocks split, both
+have $t=2$ and no seam is cut. For nonadjacent splits each split block has
+intact neighbours. Different neighbour colours force the forbidden separation
+of the pairs. Equal colours leave a nonempty shore inside the block with no
+ports and input boundary two.
+
+For adjacent splits the remaining three blocks form a monochromatic chain,
+say white. Each split block has both far ports white. It must have a black
+port on the shared seam, since otherwise the black vertices there have
+input boundary two. It cannot have two black ports, by the separation
+test. With one black port the black shore in that input, with both roots
+white, has boundary three. It is a singleton. There are therefore just
+two black vertices in the output, contrary to hypothesis.
+
+For one split a change within the chain of four intact blocks would exhaust
+the two remaining cut edges and again separate the pairs at $t=2$.
+Thus one shore lies in a single block. With no splits the two shores
+are complementary intervals of whole blocks. This exhausts the cuts.
+
+\lead{A competing block}
+Let $Y$ be any block in a second representation. Its boundary meets the
+classification above. Suppose $Y$ contains three consecutive whole old
+blocks. Complete $Y$ with its new roots and delete one of them. On a
+spanning cycle in this deletion, every old block of the triple has its
+external incidences at old ports, including any now going to a new root.
+Its restriction is a cover by port paths. By (2) every used side is
+paired locally, whether one side or both are used. The middle block must
+use a seam. The two local paths on its two ends and the seam edges close
+a cycle missing at least the third block. This is impossible.
+
+Nor can $Y$ consist of exactly two consecutive old blocks. In a spanning
+path between outer ports, endpoints at opposite extremes force one seam
+edge by parity, giving a through path in each block. Ends at the same
+extreme force both edges. At that extreme a local pairing of the outer
+ends would already finish the path without visiting the other block.
+Hence two through paths are necessary there. Both conclusions contradict
+(2), so $Y$ could not satisfy (1).
+
+If the complement of $Y$ lay in one old block, $Y$ would contain four
+consecutive ones. It follows that each new block lies in an old block.
+The two partitions into five nonempty sets coincide. Adjacency now gives
+the cyclic order up to the ten symmetries of the pentagon. Each neighbour
+identifies a port pair. Add one root on each pair and join them, in the
+chosen orientation. This proves Theorem~\ref{unique}. \hfill$\square$
+
+\newpage
+\begin{corollary}\label{direct}
+If $h(m,g)$ counts cubic hypohamiltonian classes at exact girth $g$, then
+\[
+ T(N,g)\ \ge\ \frac1{10}
+ \sum_{m_0+\cdots+m_4=N+10}\ \prod_{i=0}^4 h(m_i,g).
+\]
+\end{corollary}
+\begin{proof}
+Fix a shortest cycle in an input. It is chordless, so there are vertices
+outside it. If there were no edge entirely outside, an outside vertex
+would have three neighbours on the cycle. Two are at cyclic distance at
+most $\lfloor g/3\rfloor$, giving a shorter cycle for $g\ge4$. Choose an edge
+entirely outside as root edge. In the punctured graph all port distances
+are at least $g-3$ by closing through the roots. A cycle using joins
+uses at least two internal visits and as many joins, costing at least
+$2g-4\ge g$. One surviving shortest cycle suffices for equality. Fix the
+choices for each ordered tuple and apply Theorem~\ref{unique}.
+\end{proof}
+This recovers even the unordered multiset of input classes without loss.
+Using five balanced orders and \cite[Theorem~1]{count} gives the two general
+estimates at $C>160/9$ and $C>40/9$. We improve both by changing which pieces go into a block.
+
+\section{Two wings and a middle}\label{composite}
+A \emph{piece} is a connected balanced bipartite graph with ports $0,1$ of
+colour zero and $2,3$ of colour one. The ports have degree two and all
+other vertices degree three. We require spanning paths between all
+opposite-colour port pairs, at least two different pairings of the four
+ports by two disjoint paths covering the piece, and after any deletion a
+spanning path between the ports of the opposite colour to the loss.
+A \emph{flexible} piece as in \cite[\S1]{cubic} and \cite[\S2]{count}
+has in particular $01\mid23$ and $02\mid13$. Here $ij$ denotes the pair
+of ports $i,j$.
+
+A wing has two outer terminals $o_0,o_1$ and two inner terminals $i_0,i_1$,
+of degree two, and other vertices of degree three. Call the subscripts rows.
+Require the following properties.
+\begin{enumerate}\setlength{\parskip}{0pt}\setlength{\itemsep}{2pt}
+\item A spanning path from an outer to an inner terminal exists exactly
+when the rows differ. A two-path cover with all four terminals as ends
+must pair the outer ends together.
+\item After a deletion we can join some $o_r$ to $i_r$ by a spanning path,
+or cover by two outer-to-inner paths. For the second option the opposite
+intact wing must also admit a spanning $i_0i_1$ path.
+\end{enumerate}
+Put a middle $S$ between wings $A,B$. Give each end of $S$ a port of
+each colour and join $i_r$ to the facing port of colour $r$. For an ordinary
+piece use $(0,2)$ at $A$ and $(1,3)$ at $B$. It suffices that $S$ be
+balanced bipartite with the opposite-colour spanning paths across its ends,
+the stated deletion paths and a two-path cover across the ends. At most
+one pairing fails to run across. We also allow an edge as $S$, using each
+vertex at both ends. The two singleton paths then give the cover.
+
+\newpage
+Write $A_r,B_r$ for the outer terminals. Use the diagonal sides
+\[
+                 L=(A_0,B_1),\qquad R=(A_1,B_0).
+\]
+\begin{lemma}\label{combine}
+The composite is a block satisfying (1)--(3) of \sect{join}.
+\end{lemma}
+\begin{proof}
+With a spanning path ending once in each wing, parity forces exactly one
+attachment to the middle from each wing. The path changes row in each
+wing and in the balanced middle. Thus it pairs $A_0B_1$ or $A_1B_0$,
+and both are possible. Both ends in one wing would require both middle
+links there. The local pairing would isolate the outer ends together.
+In a cover with all four outer ends each wing uses zero or two middle
+links, so each pairs its own outer ends. The middle would be missed.
+
+A single-path wing deletion preserves row there, producing $A_rB_r$.
+A middle deletion preserves row in the middle with the same result.
+For a two-path wing deletion connect the two inner ends through the two
+middle paths and the opposite inner spanning path. The resulting path
+joins the two outer ends of the damaged wing. Each outcome meets both sides.
+\end{proof}
+
+\lead{A short wing}
+Take adjacent centres with one outer and one inner leaf each. The leaves
+are the terminals. Join them to one piece as in Figure~\ref{wing}.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line cap=round]
+\foreach \x/\t/\a/\b/\c/\d in {0/A/0/2/3/1,8/B/2/0/1/3}{
+\begin{scope}[xshift=\x cm]
+\draw (1.775,-1.1)--(1.775,1.1);
+\draw[fill=black!5,rounded corners=3pt] (0,-.42) rectangle (3.55,.42);
+\draw[densely dashed] (1.775,-.42)--(1.775,.42);
+\node at (1.1,0) {piece};\node at (2.42,0) {$\t$};
+\foreach \s/\p/\q in {1/\a/\b,-1/\c/\d}{
+\draw (.33,\s*1.1)--(3.22,\s*1.1);
+\draw (.33,\s*1.1)--(.33,.42*\s) (3.22,\s*1.1)--(3.22,.42*\s);
+\foreach \xx in {.33,1.775,3.22} \fill (\xx,1.1*\s) circle(1.8pt);
+\node at (.33,.20*\s) {$\p$};\node at (3.22,.20*\s) {$\q$};
+}
+\end{scope}}
+\draw[fill=black!5,rounded corners=3pt] (5,-1.38) rectangle (6.55,1.38);
+\node at (5.775,0) {$S$};
+\foreach \s/\r/\p/\q in {1/0/0/1,-1/1/2/3}{
+\draw (3.22,1.1*\s)--(5,1.1*\s) (6.55,1.1*\s)--(8.33,1.1*\s);
+\node at (5.25,1.1*\s) {$\p$};\node at (6.30,1.1*\s) {$\q$};
+\node[left] at (.33,1.1*\s) {$A_{\r}$};\node[right] at (11.22,1.1*\s) {$B_{\r}$};
+\node at (3.64,1.1*\s+.22) {$i_{\r}$};\node at (7.91,1.1*\s+.22) {$i_{\r}$};}
+\draw[line width=1.5pt] (.33,.42)--(.33,1.1)--(3.22,1.1)--(3.22,.42);
+\end{tikzpicture}
+\end{center}
+\fig{wing}{Two short wings, with the right wing reflected. Numbers are port
+indices. The heavy path closes $02$ in four edges. Each dashed part of a centre
+edge passes behind the piece without touching it.}
+
+\medskip
+Summing degrees in the two colours forces equal numbers of attachments of
+each colour in an intact cover. With four terminal ends the centre edge
+is needed, since otherwise all leaves use their centres and miss the piece.
+One leaf per row then uses the piece. Opposite colours put them in one
+column, leaving the other column paired via the centres. With two ends
+and the centre edge present, one leaf per row omits its centre, and both
+such leaves must be ends. Without the centre edge two ends in the same
+row would isolate that row.
+
+For any opposite-row ends take all four attachments and the centre edge.
+Omit the centre links to the ends. The two remaining leaves are already
+connected, so choose a pairing avoiding that pair. The same rule after a
+centre loss uses the ends in its row and connects the other row through
+its centre. After a leaf loss take ends in the other row, use the two
+attachments of the surviving full column and route the other column via
+the centres. After a loss inside the piece, its deletion path joins one
+diagonal. Connect the other via the centres. Both paths cross columns.
+
+\newpage
+\section{A bipartite wing}\label{bip}
+We use the Ellingham--Horton graph \cite{eh} with two edges removed,
+in the notation of Jooken \cite[Fig.~1, Lemmas~3--4]{jooken}. The
+change needed here is to replace matched vertex pairs by pieces. This
+both keeps the degrees cubic and supplies paths after deletions that the
+unexpanded graph cannot handle.
+
+Put $u_j=j$, $v_j=6+j$, $w_j=12+j$ for $0\le j<6$. In two six-cycles
+on the $u$'s and $v$'s replace $u_0u_1,v_0v_1$ by $u_0v_1,v_0u_1$.
+Add $w_ju_j,w_jv_j$ for all $j$ and $w_2w_5$. This description already
+omits $w_0w_1,w_3w_4$. Set
+\[
+  (o_0,o_1)=(15,16),\qquad(i_0,i_1)=(13,12).
+\]
+One colour class is $0,2,4,6,8,10,13,15,17$. Thus row zero is in one
+class, row one in the other. Mark any subset containing $e_0$ of the
+following matching, listed in order from $e_0$ to $e_4$,
+\[
+             (0,7),\quad (1,6),\quad (3,4),\quad (9,10),\quad (14,17).
+\]
+At a mark remove the two endpoints. Link the two remaining neighbours of
+the first, in increasing order, to ports $0,1$ of a new piece, and those of
+the second to $2,3$. No such neighbour is a marked endpoint. The two colour
+classes of the piece take the places of the two removed labels. This
+preserves bipartiteness and balance.
+
+\lead{Projection and lifting}
+For paths with all ends at wing terminals an intact piece uses equally
+many attachments of each colour, hence one or two of each if it is
+visited. Return to the original two labels and select their used external
+incidences. Select the marked edge just when there is one of each colour.
+Both labels have degree two. A deletion in a piece is represented by
+deleting the label of its colour. The other label uses both its external
+edges and is realised by the deletion path.
+
+For a single spanning path it suffices to select edges with degree one
+at the requested ends and two elsewhere on the remaining labels, connected
+\emph{after adjoining all surviving marks}. Fill in the pieces. We have a
+path and possibly some circuits. If disconnected, two components must
+meet in a piece with four attachments, since contracting each intact
+marked pair gives a connected selection. Switch to a different available
+pairing there. This joins those components and can be repeated until
+only the path remains.
+
+\lead{Positive requests}
+The 25 edges above in lexicographic order of their sorted endpoints give
+the numbering from zero in \texttt{Wing.lean}. Its first three lists omit
+edges to produce ends $(15,12),(16,13),(13,12)$. The next eighteen lists
+in vertex order omit the deleted star as well and give ends $(16,12)$ for
+a loss in the displayed class, $(15,13)$ otherwise. The finite check counts
+degrees and propagates reachability from the first end. Adjoining just
+$e_0$ when it survives suffices for connectivity in all 21 rows. This
+proves the positive assertions by lifting. Balance excludes intact
+same-row spanning paths.
+
+\newpage
+\lead{Excluding two paths across}
+Such a cover would become a connected circuit on closing the outer pair
+and the inner pair. Its projection must therefore be connected after
+adding those closures and all five marks, including even the ones we
+did not expand. Before these additions every nonterminal has selected
+degree two and each terminal degree one. Thus the omitted edges are a
+perfect matching. There are 20 possibilities. A reproducible enumeration
+is to take the displayed colour class in order and at each vertex choose
+an unused neighbour for its mate. For each leaf of this search,
+\texttt{Wing.lean} checks a nonconstant bit mask constant on every edge
+of the augmented selection. Here is also a direct exclusion.
+
+Contract the five marks in order to $A_0,A_1,B_0,B_1,C$. Call the other
+nonterminals positions. Each has one neighbour in each of $A,B,C$.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& First column & Second column\\
+\midrule
+First row & $u_2:\ A_1,B_0,C$ & $v_2:\ A_0,B_1,C$\\
+Second row & $u_5:\ A_0,B_0,C$ & $v_5:\ A_1,B_1,C$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both inner terminals see both $A$-members, and both outer terminals see
+both $B$-members. If the two terminals of a group choose the same member,
+it must use both its position edges, since otherwise it is isolated with
+those terminals. The other member needs both its position edges too.
+If they choose different members, each uses one position edge. Indeed
+each original endpoint of the mark has one terminal and one position
+neighbour, and the mark must now be selected. The position edges come
+from the endpoints opposite the chosen terminals and hence hit different
+rows. Thus a group selects four positions or two, the latter in a single
+column for $A$ and on a diagonal for $B$.
+
+The positions supply eight incidences and $C$ needs at least two. If
+both groups take two, their column and diagonal intersect. A position
+missed by both has only one remaining edge. If $A$ takes four and $B$
+two, the diagonal selected by $B$ lies entirely at one $A$-member. Its
+complement lies at the other and connects only to $C$, using up both
+incidences of $C$. The latter diagonal, its $A$-member and $C$ are cut
+off, together with the closed inner pair if attached there. Interchange
+columns and diagonals if $B$ takes four. This proves the exclusion.
+
+\lead{Bipartite joins}
+Use both wings with the same colour on row zero. Give the middle the
+opposite global colouring at its row-zero attachments. At each seam
+match wing $A$ to $A$ and $B$ to $B$. The diagonal convention makes
+all joins go between opposite colours. Thus the whole graph is bipartite.
+The two auxiliary roots used to prove the block properties never enter
+the output.
+
+\lead{Why expansion matters}
+For the bare wing, losses at 14 and 17 fail the indicated requests.
+The enumeration in \texttt{local.py} tests actual connectivity before
+restoring any mark in these cases. A restored edge in a connectivity
+test represents the freedom to switch a pairing inside a piece.
+
+\newpage
+\section{Where a shortest cycle can run}\label{layout}
+In the table, $q$ counts pieces and $u$ counts all other vertices of
+a block. The mark indices apply in each wing. A short block here uses
+a piece as middle.
+\begin{center}
+\begin{tabular}{@{}llcrr@{}}
+\toprule
+Block & Marks & Middle & $q$ & $u$\\
+\midrule
+Short & double stars & piece &3&12\\
+Small bipartite & $0$ & edge &2&34\\
+Three marks & $0,2,4$ & piece &7&24\\
+Four marks & $0,1,2,3$ & edge &8&22\\
+Punctured assembly & \multicolumn{2}{l}{one centre pair removed} &4&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last row use the hypohamiltonian assembly of
+\cite[Lemma~3]{cubic} or \cite[Lemma~3]{count}. Take four flexible pieces
+$D_0,D_1,B_0,B_1$. In half $h\in\{0,1\}$ of the assembly use a double star
+whose leaf $(r,c)$ at centre $r$ attaches to $D_h$ and $B_c$ at ports
+\[
+ r+2(r\xor c\xor(1-h)),\qquad (1-c)h+cr+2(r\xor hc)
+\]
+respectively, with $\xor$ denoting addition modulo two. Delete the adjacent
+centres of half zero, grouping the four exposed leaves by row.
+Theorem~\ref{five} applies to this puncture directly.
+
+\lead{Two mixed arrangements}
+Delete the interiors, meaning all vertices of the $q$ pieces, and examine
+the remaining graph. In a short block the two outer leaves in each wing
+are joined by a three-edge path with two pendant leaves. In the puncture
+the exposed leaves are isolated. Thus four short blocks and one puncture
+leave a forest for any seam matchings. In a three-mark wing what remains
+is an isolated $u_5$ and a tree, with three-edge paths between the two
+outer and between the two inner terminals. In a four-mark wing it is
+a double star centred at $w_2,w_5$ and four isolated terminals. Its middle
+edge reconnects only the inner terminals. Four three-mark blocks and one
+four-mark block therefore also leave a forest. Their totals are
+\[
+\begin{array}{c|rrr}
+ &q&u&u+4q\\ \hline
+ \text{general}&16&58&122\\
+ \text{bipartite}&36&118&262
+\end{array}
+\]
+In either arrangement each piece meets four distinct pairwise nonadjacent
+outside vertices. For the double stars and puncture these are leaves,
+possibly of different stars. For the marked wings the four neighbours
+can be read at the two ends of each mark, and the middle piece meets
+the four inner terminals. No seam adds an adjacency within any such
+set. Thus a single visit to a piece needs at least four outside edges
+to return, counting the two attachments.
+
+\lead{Girth test}
+For $g\ge6$ give every piece girth at least $g$ and port distances at least
+$g-4$. Counting maximal visits, even to the same piece, two or more cost
+at least $2(g-4)+4\ge g$. One visit costs at least $g$ by the return
+bound. An internal $g$-cycle suffices for equality. For odd $g$ put a
+$02$ path of length $g-4$ in the first short wing and close it along
+the heavy path in Figure~\ref{wing}.
+
+\newpage
+\section{Orders and prescribed cycles}\label{orders}
+Here we check explicitly the interfaces to \cite[\S\S3--5]{cubic} and
+\cite[\S\S3--4, 9--10, 12--13]{count}. For $g\ge6$ write
+$G=2\lfloor g/2\rfloor$. In a root layer in cyclic order
+$L_i,R_i,L_{i+1},R_{i+1},\ldots$ prescribe links from $L_0,L_e$ to
+$R_0,R_d$ of the next layer. In an ordinary next layer $e=1$ and
+$d=(G-4)/2$. For a padded next layer ($G\ge8$), two subdivisions on
+each $R_i L_{i+1}$ give
+\[
+ e=\begin{cases}1&4\mid G,\\2&4\nmid G,\end{cases}
+ \qquad d=(G-2-2e)/4.
+\]
+The short arcs and links have total length $G$. Complementary arcs are
+longer than the safety threshold, and the cited completions make no
+new cycle below that threshold. For even $g$ delete $L_a,R_a$ at $a=2$
+in the ordinary case or $3$ in the padded case, preserving the cycle.
+For odd $g$ delete $L_0,R_0$, breaking the only cycle shorter than $g$.
+What remains from $p_0=L_1$ to $p_2=R_0$ in the next layer has length
+\[
+       2(e-1)+1+
+       \begin{cases}2d&\text{ordinary},\\4d&\text{padded}\end{cases}
+       =G-3=g-4.
+\]
+In particular the extra two root edges when $e=2$ survive. Closing
+any port path through the removed pair proves the lower bound $G-3$
+on every port distance. These are precisely the data needed in \sect{layout}. Figure~\ref{odd} illustrates the case $e=2$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line cap=round]
+\draw[line width=1pt] (0,0)--(9.6,0);
+\draw[dashed,line width=.8pt] (0,0)--(0,.84)--(4.8,.84)--(9.6,.84)--(9.6,0);
+\foreach \x/\lab in {0/L_1,1.1/R_1,2.2/L_2,4.4/R_1',5.7/L_1',7/r_0',8.3/l_0',9.6/R_0'}{
+ \fill (\x,0) circle(1.8pt);\node[below] at (\x,-.04) {$\lab$};}
+\foreach \x/\lab in {0/o_0,4.8/\text{centre},9.6/i_0}{
+ \draw[fill=white] (\x,.84) circle(2pt);\node[above] at (\x,.86) {$\lab$};}
+\node at (3.30,.28) {link};
+\node[left] at (-.15,0) {$p_0$};
+\node[right] at (9.75,0) {$p_2$};
+\end{tikzpicture}
+\end{center}
+\fig{odd}{Padded planting at $g=11$. Primes denote the next layer.
+The seven solid edges survive deletion of $L_0,R_0$. Four dashed edges
+close the cycle in the short wing.}
+
+\lead{Four and five}
+Start at girth eight. Make $r=6-g$ additions in just one piece, in a
+short wing for five, as in \cite[\S5]{cubic} and \cite[\S4]{count}.
+For current ports take $u=p_0,w=p_1$ and $(v,z)=(p_3,p_2)$ on the
+first step, $(p_2,p_3)$ on the second. Add the path $vxyu$ with new
+vertices $x,y$ and use ports $(x,w,y,z)$. The cited extensions of
+paths preserve flexibility. In particular $uz\mid wv$ supplies $xw\mid yz$,
+and $uw\mid vz$ supplies $xz\mid wy$, giving the extra pairing required
+on the second step. The first $xy$ closes through row zero to make a
+pentagon. An internal cycle using the new path costs at least $3+5$.
+The second addition makes a square. Bipartiteness inside the pieces,
+positive port distances and the outside forest now give the lower bounds.
+
+\lead{Proof of Theorem~\ref{exist}}
+Use the mixed arrangements with $(q,u)$ as above and put $r=0$ for
+$g\ge6$. Let $h=\max(g,8)$, $M=1024\cdot2^h$ and $t=\lceil130L\rceil$.
+Use $q-1$ ordinary rings of length $t$ and one of length $t+1$.
+At every width $M\le w\le N$ the sufficient length in \cite[\S4]{cubic}
+is $3(1+\lceil60\ln w\rceil)+3\le t$ since $180\ln2<125$.
+The safe completion there allows the two prescribed edges and protects
+every subsequent choice at threshold $h$, also when $g=6,7$.
+The two universal strips give flexibility by \cite[Lemma~4]{cubic}.
+
+\newpage
+Each ring of length $t_j$ contributes $2w_jt_j-2$ vertices before the
+small-girth additions. Begin at width $M$. The remainder in half-orders is
+\[
+       R=N/2-u/2+q-r-M(qt+1).
+\]
+The hypothesis gives $M\le N/(16384L)$, also for $g<8$ by monotonicity
+of $N/L$ from $2^{64}$. Hence $M(qt+1)\le 4717N/16384$ since
+$t\le131L$, $q\le36$. Thus $R>N/7>t^2$ by monotonicity of $2^L/L^2$
+from 64. Take $b=R\bmod t$ and $a=(R-b(t+1))/t$. Both are nonnegative
+integers. Increase one width of length $t$ by $a$ and the width of length
+$t+1$ by $b$. The widths are below $N$ and give the exact order.
+Theorems~\ref{five} and~\ref{unique} and the girth test finish the proof.
+\hfill$\square$
+
+\lead{Regrouping four-piece assemblies}
+For the rest of the paper let $Q=4$ for $T$ and $Q=9$ for $T_b$.
+The mixed arrangements have $q=4Q$ and $u=12Q+10$. Put
+\[
+                 m=2\left\lfloor\frac{N-10}{2Q}\right\rfloor.
+\]
+Distribute $N-10$ as $Q$ even orders $m_i$ equal to $m$ or $m+2$.
+At each order take the \emph{particular construction} in the indicated
+proof of \cnt. Remove its twelve tree vertices. Distribute its four
+pieces among the new slots in a fixed order, preserving the port names.
+At odd girth send a distinguished $02$ path from the first assembly to
+the first short wing. Extra such paths are harmless. The new total is
+\[
+                 \sum_{i=1}^Q(m_i-12)+(12Q+10)=N.
+\]
+Here the source sum is $N-10$. The sum $N+10$ of Corollary~\ref{direct}
+applies when puncturing five whole graphs.
+
+\begin{theorem}\label{explicit}
+The chosen count is positive if any one of the following lines holds.
+\begin{align*}
+ &m\ge 2^{64},\qquad m\ge 4\cdot 2^H,\\
+ &\log_2 m\ge 2^{27},\qquad m\ge 2^H,\\
+ &0<\eta\le 1/8,\qquad \log_2 m\ge 2^{21}/\eta^2,\qquad
+                  m\ge (8/9)(1+\eta)2^H\quad\text{for some }\eta .
+\end{align*}
+\end{theorem}
+\begin{proof}
+For $g=4,5$ Theorem~\ref{exist} suffices. Otherwise the first line uses
+\cite[Theorem~2(i), \S13]{count}, the third uses
+\cite[Theorem~2(ii), \S12]{count}, and the second takes $\eta=1/8$.
+Every $m_i$ satisfies the same inequalities. The first construction has
+ordinary links at six and seven and the padded prescription thereafter.
+The second has an ordinary next layer even though it uses padding
+elsewhere. In both constructions the four pieces are flexible by
+\cite[Lemmas~4 and~11]{count}. The cycle and distance calculations above
+therefore apply before and after regrouping.
+\end{proof}
+In particular the first line holds for $N\ge10+Q\max(2^{64},4\cdot2^H)$.
+For each fixed $C>8Q/9$, the third line holds eventually for $N\ge C2^H$
+by choosing $\eta$ with $(8/9)(1+\eta)<C/Q$.
+
+\newpage
+\section{Counting the outputs}\label{counting}
+\begin{proof}[Proof of Theorem~\ref{counts}]
+For the first row fix $C>8q/9$ and choose $8/9<\alpha<C/q$.
+Fill the $q$ slots independently at even final sizes $s_j$ differing
+by at most two and summing to $N-u$. For $g\ge6$ we have
+$s_j\ge N/q-O(1)\ge\alpha 2^H$ for all sufficiently large $N\ge C2^H$.
+By \cite[Corollary~10, \S9]{count}, the logarithm of the number of
+nonisomorphic flexible pieces in slot $j$ is at least
+\[
+                    (s_j/2)\log s_j-O_\alpha(s_j).
+\]
+The corollary specifies the exact internal girth for even $g$ and the
+$02$ path for odd $g$, as well as all port distances and the internal
+lower bound. Fix an eligible port assignment per class. For four and
+five apply the same corollary at eight, reducing one initial size by
+$2r$ before making the additions of \sect{orders}. This bounded change
+costs $O(\log N)$ in the main term.
+
+\lead{Multiplicity}
+In a fixed representative of an output mark in order the $u$ outside
+vertices and the four ports of each slot. Removing the outside vertices
+leaves the pieces as connected components, since there are no direct
+edges between pieces. The marks give the slot order and port names.
+For the small targets mark also the added vertices in order and the
+original four ports of the changed piece. Removing the additions
+recovers that input too. Thus a record determines the tuple of input
+classes. There are at most $N^{122}$ or $N^{262}$ records respectively,
+times at most $N^8$ for the additions. The logarithm of this cost is
+$O(\log N)$. Since all $s_j=N/q+O(1)$ the sum gives the required lower
+bound. Pairing the $3N$ labelled half-edges gives at most $(3N)^{3N/2}$
+labelled graphs. A connected cubic graph has at most $N6^N$
+automorphisms, by choosing a root image and local neighbour permutations
+along a spanning tree. Dividing by at least $N!/(N6^N)$ labellings
+per class gives the upper bound.
+
+\lead{Wider range}
+Take $C>8Q/9$. The bounded targets four and five are already covered
+by the first construction for sufficiently large $N$ at fixed $g$.
+Choose $8/9<c<C/Q$ and then $0<\eta\le1/8$ with $(8/9)(1+\eta)<c$.
+Uniformly for large $N$ each $m_i\ge c2^H$. We use the family actually
+counted in \cite[Theorem~1, second estimate, \S12]{count}.
+In particular this is the version with the preliminary separation
+of the tag, recomputing the compatibility digraph after displacement.
+The incoming weight bound there is $1+R_*^2$, where $R_*$ is the bound
+on exchange length. The log factorial loss applies to the ordinary
+pools, of total size $m_i/4+O_\eta(m_i/\log\log m_i)$.
+The jump pools have linear size. With $F(x)=\log\log x+\log\log\log x$
+the resulting log count per group is at least
+\[
+          (m_i/2)\log m_i-(m_i/4)F(m_i)-O_c(m_i).
+\]
+
+\newpage
+Choose one ordered four-piece presentation of each counted source class.
+The same record now recovers the four pieces in each group and their
+port designations. Reattaching the two labelled trees by the rule in
+\sect{layout} recovers the original tuple of source classes. This use of
+the constructed family is essential. A count of arbitrary hypohamiltonian
+graphs alone would not justify the regrouping.
+
+Since $m_i=N/Q+O(1)$ and $\sum m_i=N-10$,
+\[
+ \sum_i (m_i/2)\log m_i=(N/2)\log N+O(N),\qquad
+ \sum_i (m_i/4)F(m_i)=(N/4)F(N)+O(N).
+\]
+The polynomial multiplicity again costs $O(\log N)$ in the logarithm.
+Substituting $Q=4,9$ proves the second row.
+\end{proof}
+
+\section{Finite starting orders}\label{finite}
+The table gives sufficient starts for \emph{every even order} in each
+column. All intervals in this section proceed in steps of two. An entry
+in the last column is an additional order for $T$. We make no assertion
+of minimality.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Girth & $T$ from & $T_b$ from & Additional orders\\
+\midrule
+4 & 54 & 210 & \\
+5 & 56 & & 40, 48, 50, 52\\
+6 & 130 & 310 &\\
+7 & 200 & & 130\\
+8 & 480 & 1100 &\\
+9 & 1080 & &\\
+10 & 1080 & 2500 &\\
+11 & 1994 & &1958--1968\\
+12 & 1956 & 4460 &1920--1930\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $P_s$ for a catalogue piece of order $s$. The accompanying
+\texttt{local.py} checks 30 pieces, including two specially named ones,
+by reading 3,316 path systems. It checks degrees, balance, port colours,
+girth, distances, all spanning and deletion requests and the distinct
+pairings. For the small hypohamiltonian inputs \texttt{seeds.py} reads
+seven graph6 records drawn from \cite{hog} and builds the flower snarks
+$J_7,J_9$. It tests non-Hamiltonicity and every deletion by enumerating
+perfect matchings on the vertices of excess degree one over two. A
+connected complement is exactly a spanning cycle. We use individual
+witnesses only. See \cite[Table~6]{gz} for the small-order context.
+
+\lead{Insertion lemma}
+Inside a growing piece remove adjacent nonports $x,y$. Such an edge exists
+at order at least 14, since otherwise all $3(s-4)$ incidences at nonports
+would have to go to the four ports. Insert a piece with the pairing
+$01\mid23$, attaching by colour as in \sect{bip}. This preserves the
+old port labels, balance and degrees. The order increases by the inserted
+order minus two.
+
+\newpage
+In any required old path system replace a traversal of $xy$ by a spanning
+path between opposite colours. If both vertices are present but $xy$
+is unused, replace their two passages separately by $01\mid23$. This
+preserves the old pairing even in a two-path request. After deletion of
+an old neighbour its marked neighbour must use $xy$ by degree. For a
+deletion in the inserted piece use the old request deleting the label
+of the same colour. Replace the surviving label by the new deletion path.
+
+Use $P_{14},P_{28},P_{68},P_{124}$ at respective even girths $h=6,8,10,12$.
+Each has the required pairing and minimum port distance at least $h-3$.
+A passage between old neighbours costs at least $h-1$ in place of at
+most three edges, so projecting to a walk shows old port distances
+cannot decrease. A cycle using one passage needs at least one more
+edge because the four neighbours are distinct by bipartiteness and
+simplicity. Two passages already cost at least $h$. A cycle avoiding
+all new vertices survives only if present before. The inserted piece
+itself supplies girth $h$. Keep any required odd witness elsewhere.
+These arguments iterate, including inside a previously grown piece.
+
+\lead{Four}
+Take four Petersen punctures and a short block with wing pieces $P_4$
+(squares). For the middle use the ladder on $x_i,y_i$, $1\le i\le t$,
+with $x_i y_j$ for $|i-j|\le1$, as in \cite[\S2.4]{jooken}. The end
+columns are the ports. Successive pairs $x_i,y_i$ give a spanning path,
+as does interchanging the letters. After deleting $x_i$ take the pairs
+before column $i$, then $y_i$, then pairs in swapped order. Interchange
+letters for loss of $y_i$. Alternating the letters along the columns
+gives two disjoint paths across. This includes $t=1$. The order is
+$52+2t$. For bipartite examples use five small bipartite blocks with
+squares, varying one middle in the same way, giving $208+2t$.
+The completions are triangle-free, and seam crossings need at least
+two internal visits and two joins.
+
+\lead{Five}
+Use punctures of girth-five inputs of orders $10,18,20,22,26$. Their
+increments over the Petersen puncture are $0,8,10,12,16$. Keeping at
+least one Petersen pentagon gives $40,48,50,52$ and $56$--$72$.
+From 74 use four Petersen punctures and one short block with edge middle
+and wing pieces chosen from $P_{14},P_{16},P_{18}$. This gives increments
+$0$--$8$, and changing one Petersen input to order 20 gives 10.
+Grow one wing by 12 repeatedly.
+
+\lead{Six}
+Use the order-28 girth-seven input and girth-six inputs of orders 30
+and 36. Increments $0,2,8$ over 26 per puncture give $132$--$144$,
+retaining a hexagon in one input. At 130 use $J_7$ in one position.
+From 146 use four order-28 inputs and the preceding short block,
+with one possible 30 in place of 28. The increments cover $0$--$10$.
+The middle edge closes via the two inner leaves and their three-edge
+connection in a wing, giving a hexagon. In both short-block constructions
+the wing distances are at least two, one-visit returns cost at least four,
+and the exterior inside the block has girth six. Outer terminals are
+at distance at least three, since they neither touch nor share a neighbour.
+Cycles crossing seams thus meet the required lower bound.
+
+\newpage
+For the bipartite case use five small bipartite blocks with ten independent
+choices of $P_{14},P_{16},P_{18}$. The exterior has girth six and every
+one-visit return costs at least five. The base is $170+10\cdot14=310$.
+Both families grow by 12.
+
+\lead{Seven}
+Five punctures of the girth-seven seed give 130. From 200 use four such punctures, keeping
+a heptagon, and one short block with three independent choices of
+$P_{28},P_{30},P_{32},P_{34},P_{36}$. The last piece comes from removing
+edges $0$--$1$ and $6$--$14$ from the 36-vertex graph in the catalogue
+search of \cite{cubic}. Its same-colour distances are at least two,
+opposite-colour distances at least five. All other choices have distances
+at least three. Only the same-row wing pairs $02,13$ return in four
+edges. The others require at least five. Two visits cost at least eight,
+and a crossing between blocks costs at least $3+4+2$. The increments
+$0$--$24$ give every even residue modulo 26. Insert $P_{28}$ repeatedly.
+
+\lead{Eight to twelve}
+Use five short blocks with one seam interchanging the wings, or five
+three-mark blocks with no interchange for the bipartite case. The
+exterior cycles have lengths 40 in the first case and 20 twice in the
+second. Indeed the outer terminals in each wing have a three-edge
+connection and the transposition joins two circuits into one. Use the
+following choices at $h=H$. A wide piece has minimum port distance
+at least $h-3$. The growth column gives the increment.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}clrr@{}}
+\toprule
+$h$ & Wide orders & Extra & Growth\\
+\midrule
+8 & 28, 32, 34 & 30 & 26\\
+10 & 68, 76, 78, 88, 90, 94 & 70 & 66\\
+12 & 124, 160, 166, 178, 180, 184, 188, 190, 196, 202, 208 & 126 & 122\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At nine or eleven put the special piece of order 68 or 162, respectively,
+in the first short wing. It has girth $h$ and minimum distance $g-4$
+at $02$. The four-edge return gives equality. At even targets retain
+an internal $h$-cycle. The pieces for $h=8$ come from \cite[\S2]{cubic}.
+The 21 pieces for $h=10,12$ come from the finite catalogue described
+in the supplement, including the two special pieces.
+
+The extra pieces have $02,13$ distances at least $h-1$, same-colour
+distances at least $4,6,6$ respectively, and overall minima at least
+$3,5,5$. In short blocks allow 30 and 70 everywhere. Only $02,13$ in
+a wing return in four edges. Allow 126 only in a middle, where $02,13$
+return in five edges and every other return costs at least 23. In
+three-mark blocks require wide pieces at $e_4$ and allow the extra size
+elsewhere. In those other slots the exterior costs at least five for
+$02,13$, seven for $03,12$ and eight for same-colour pairs. These
+distances follow by deleting all pieces and measuring between attachment
+neighbours, adding two. The full lists are computed in \texttt{local.py}.
+Multiple visits cost at least twice the overall minimum plus four,
+enough in each row.
+
+\newpage
+\lead{Order calculation}
+Start with the smallest order at each slot, including any special
+piece, and add 60 or 120 exterior vertices. Reserve one wide slot of
+minimum order $s_0$ for growth, away from any odd witness. Starting
+from the singleton total, replace the current set $U$ at each variable
+slot by $\{u+s-s_0:u\in U,\ s\text{ allowed there}\}$. The following
+are the first runs of $(s_0-2)/2$ consecutive even orders, with the
+right endpoint excluded. The column headed \emph{Extra} counts variable
+slots admitting the extra size.
+\begin{center}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Blocks & $g$ & Minimum & Variable & Extra & Run\\
+\midrule
+Short & 8 & 480 &14&14& $[480,506)$\\
+ &9 &1080&13&13& $[1080,1146)$\\
+ &10&1080&14&14& $[1080,1146)$\\
+ &11&1958&13&5& $[1994,2116)$\\
+ &12&1920&14&5& $[1956,2078)$\\
+\midrule
+Three marks &8&1100&34&25& $[1100,1126)$\\
+ &10&2500&34&25& $[2500,2566)$\\
+ &12&4460&34&25& $[4460,4582)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last three rows reserve a slot at $e_4$. For short blocks at
+eleven and twelve the five middle positions also give increments
+$0$--$10$ from the minimum. The recurrence is checked by \texttt{local.py}.
+Each full run supplies all even residues for insertion, proving the table
+in \sect{finite}.
+
+\section{Certificates and scope}\label{checks}
+The four compressed certificates contain all edges, a proposed partition
+and one path per deletion. The checker reconstructs the colour classes
+of each proposed wing piece from the edges. In each wing it projects to two
+labels per piece as in \sect{bip}, checking the local degrees and testing
+the forbidden same-row and four-terminal requests by complementary
+matchings. The four-terminal test closes \emph{both} terminal pairs.
+For a short wing the same degree argument applies within its balanced
+piece even though the whole wing need not be bipartite. Thus the
+exclusions of Lemma~\ref{combine} and the seam argument apply directly.
+The actual deletion paths are checked independently of those exclusions.
+\begin{center}
+\begin{tabular}{@{}rrll@{}}
+\toprule
+Order & Girth & Blocks & Deleted vertices tested\\
+\midrule
+480 & 8 & Short & $0$--$479$\\
+1100 & 8 & Three marks, bipartite & $0$--$1099$\\
+1958 & 11 & Short & $0$--$1957$\\
+4460 & 12 & Three marks, bipartite & $0$--$4459$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This gives 7,998 independently readable paths. To inspect one, run
+\texttt{python3 -B checks/delete.py 480 28}. The checker also tests
+simplicity, cubic degrees, exact girth by edge suppression and the
+stated bipartitions. The connectivity conclusions use the proof.
+
+\newpage
+\lead{Formal scope}
+\texttt{Wing.lean} checks the 21 positive selections, exhausts the
+four-terminal matching calculation and proves enumeration coverage
+for injections from the specified left class to neighbouring right
+vertices. \texttt{Transfer.lean} proves arithmetic and local implications
+for adjacent splits, competing blocks under the pairing conditions,
+both odd returns, the division into even source orders, the vertex sum
+and the numerical part of the supplement's order bound. These checks
+use Lean 4.24.0 with its standard library. The graph interpretations,
+the lifting and recovery arguments and the uniform estimates here are
+written proofs. The end-to-end results for the earlier hypohamiltonian
+families in \cite{cubic} do not formalise the present path theorems.
+
+\lead{Sources and contribution}
+The circular construction is attributed as in \sect{join}. Its proof
+here does not rely on a transcription of the 1976 text. The two earlier
+preprints \cite{cubic,count} supply the flexible pieces and the
+counted constructions. The finite supplement accompanying this paper
+records the additional girth-nine through girth-twelve catalogue and its
+construction-specific lower bound. The small ladder and the bipartite
+wing use Jooken's work \cite{jooken}. Mack Grenfell directed the research.
+OpenAI Codex produced the research notes, proofs, checks and this manuscript.
+Automated checks and the written arguments have different scopes. No
+human verification, peer review or priority is claimed.
+
+\begin{thebibliography}{9}\small\raggedright\setlength{\itemsep}{5pt}
+\bibitem{aw} M. Araya and G. Wiener.
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v18i1p85}
+{Electronic Journal of Combinatorics 18 (2011), P85}.
+See Corollary~3.2, p.~5.
+\bibitem{eh} M. N. Ellingham and J. D. Horton.
+\href{https://doi.org/10.1016/0095-8956(83)90046-1}
+{Journal of Combinatorial Theory, Series B 34 (1983), 350--353}.
+\bibitem{gz} J. Goedgebeur and C. T. Zamfirescu.
+\href{https://amc-journal.eu/index.php/amc/article/view/1044}{Improved bounds for hypohamiltonian graphs}.
+Ars Math. Contemp. 13 (2017), 235--257.
+\bibitem{cubic} M. Grenfell.
+\href{https://hexagonmath.org/abs/2612.04422v2}{Cubic hypohamiltonian graphs of prescribed girth}.
+Hexagon 2612.04422v2, 2026.
+\href{https://github.com/macklpgr/cubic-hypohamiltonian/releases/tag/v2}{Version 2 and proof files}.
+\bibitem{count} M. Grenfell.
+\href{https://hexagonmath.org/abs/2612.04838v1}{Counting cubic hypohamiltonian graphs of prescribed girth}.
+Hexagon 2612.04838v1, 2026.
+\href{https://github.com/macklpgr/counting-cubic/blob/v1/many.tex\#L1023-L1037}{Corollary 10}
+and \href{https://github.com/macklpgr/counting-cubic/blob/v1/many.tex\#L1344-L1448}{the weighted exchanges of \S12}.
+\bibitem{hog} House of Graphs.
+\href{https://houseofgraphs.org/meta-directory/hypohamiltonian}{Hypohamiltonian graph lists}
+and \href{https://houseofgraphs.org/meta-directory/cubic}{cubic graph lists}.
+\bibitem{jooken} J. Jooken.
+\href{https://arxiv.org/abs/2611.23018}{An infinite family of bipartite hypotraceable graphs}.
+arXiv:2611.23018, 2026.
+\bibitem{thomassen} C. Thomassen.
+\href{https://doi.org/10.1016/0012-365X(76)90071-6}{Planar and infinite hypohamiltonian and hypotraceable graphs}.
+Discrete Mathematics 14 (1976), 377--389.
+\bibitem{zam} C. T. Zamfirescu.
+\href{https://backoffice.biblio.ugent.be/download/7213571/7213572\#page=45}
+{Hypohamiltonian and almost hypohamiltonian graphs}.
+Doctoral thesis, Ghent University, 2016. See Theorem~2.27, pp.~35--36.
+\end{thebibliography}
+\end{document}

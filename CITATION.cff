@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and identify this version when using the data or checks."
+title: "Cubic hypotraceable graphs of prescribed girth"
+authors:
+  - family-names: Grenfell
+    given-names: Mack
+    orcid: "https://orcid.org/0009-0009-6690-5121"
+version: "1"
+abstract: >-
+  Preprint dated 22 December 2026. We construct and count cubic hypotraceable
+  graphs of prescribed order and exact girth, including bipartite examples
+  for even targets. The five blocks of a circular cubic join are recoverable.
+  Mack Grenfell directed the research. OpenAI Codex generated the arguments,
+  manuscript and checks. The proofs use written mathematics, finite checks
+  and partial Lean verification. No human verification, peer review or
+  priority is claimed.
+keywords:
+  - hypotraceable graphs
+  - cubic graphs
+  - girth
+  - spanning paths
+preferred-citation:
+  type: unpublished
+  title: "Cubic hypotraceable graphs of prescribed girth"
+  authors:
+    - family-names: Grenfell
+      given-names: Mack
+      orcid: "https://orcid.org/0009-0009-6690-5121"
+  year: 2026
+  month: 12
+  version: "1"
+  notes: "Preprint dated 22 December 2026. AI-generated under Mack Grenfell's direction. No human verification, peer review or priority is claimed."
+
+repository-code: "https://github.com/macklpgr/cubic-hypotraceable"
+url: "https://github.com/macklpgr/cubic-hypotraceable/releases/tag/v1"
